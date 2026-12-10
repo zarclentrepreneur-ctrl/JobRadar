@@ -1,7 +1,7 @@
 import '../public/demo/style.css';
 
 export const metadata = {
-  title: 'JobRadar V2 · Espace candidat',
+  title: 'JobRadar V3 · Espace candidat',
   description: 'Démonstration interactive de recherche d’emploi en Côte d’Ivoire.'
 };
 

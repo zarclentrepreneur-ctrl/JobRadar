@@ -151,7 +151,7 @@ assert.doesNotMatch(root.innerHTML, /Technicien de maintenance/);
 console.log('Deux offres de technicien proposées immédiatement dans le chat, affinées à une offre à Bouaké.');
 
 show('#offres');
-assert.match(root.innerHTML, /Lecture de l’assistant/);
+assert.match(root.innerHTML, /Compatibilité avec vos préférences/);
 click({pick:'2'});
 assert.match(location.hash, /pick=2/);
 assert.match(root.innerHTML, /<h2 tabindex="-1">Développeur Front-end React<\/h2>/);

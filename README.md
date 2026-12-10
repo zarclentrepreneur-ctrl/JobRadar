@@ -1,4 +1,4 @@
-# JobRadar V2
+# JobRadar V3
 
 Démonstration de l’espace candidat pour la Côte d’Ivoire. Le catalogue, les entreprises, les rémunérations et la formule Plus sont fictifs.
 
@@ -25,3 +25,13 @@ Installez les dépendances avec `npm install`, puis utilisez `npm run dev` ou `n
 - Le chat génératif utilise Gemini Nano via la Prompt API sur un Chrome de bureau compatible. Ouvrez la version HTTPS pour tester le premier téléchargement. Le chat signale un modèle indisponible et les parcours guidés restent accessibles. La génération, les préférences transmises au modèle et l’historique du chat restent sur l’appareil. Voir [la documentation Chrome](https://developer.chrome.com/docs/ai/prompt-api).
 - La vue de démonstration `#admin` est séparée visuellement de l’espace candidat. Une intégration réelle devra la protéger côté serveur et réserver l’accès aux comptes autorisés.
 - Les icônes Lucide sont distribuées avec leur licence dans `LUCIDE-LICENSE.txt`. Le signe Radar de la V1 est conservé.
+
+## Préparation Supabase
+
+`GET /api/catalogue` renvoie le catalogue de démonstration par défaut. L'adaptateur serveur accepte uniquement l'origine du projet JobRadar et une clé **publishable**. Pour l'évaluer sur Next.js, configurer les variables suivantes uniquement dans un environnement de test après validation du schéma :
+
+- `JOBRADAR_CATALOG_SOURCE=supabase`
+- `SUPABASE_URL=https://tutbelavrzxcsvwerddp.supabase.co`
+- `SUPABASE_PUBLISHABLE_KEY` fournie par le tableau de bord Supabase
+
+`supabase/schema-a-revoir.sql` est un brouillon de schéma, à valider en base isolée avec un accès anonyme et deux identités authentifiées avant adoption. Le catalogue expose uniquement les annonces publiées. Chaque profil appartient à l'utilisateur authentifié qui l'a créé. La prévisualisation statique conserve les données de démonstration et le stockage local, sans appliquer de schéma à Supabase.

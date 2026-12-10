@@ -83,7 +83,7 @@ const load = (key, fallback) => {
 const save = (key, value) => {
   try { localStorage.setItem('jobradar:' + key, JSON.stringify(value)); } catch {}
 };
-const titleBlock = (tag, title, text) => `<div class="page-intro"><div class="eyebrow">${tag}</div><h1 id="page-title" tabindex="-1">${title}</h1><p>${text}</p></div>`;
+const titleBlock = (tag, title, text) => `<header class="page-intro"><div class="eyebrow">${tag}</div><h1 id="page-title" tabindex="-1">${esc(title)}</h1><p>${esc(text)}</p></header>`;
 const blank = (symbol, title, message, link = '', label = '') => `<div class="empty"><span class="tile mint">${icon(symbol)}</span><h2>${title}</h2><p>${message}</p>${link ? `<a class="btn primary" href="${link}">${label} ${icon('arrow')}</a>` : ''}</div>`;
 
 export function mount(root) {
@@ -96,6 +96,8 @@ export function mount(root) {
   let collapsed = load('navigation-reduite', false);
   let previousScroll = null;
   let lastOfferTab = null;
+  let offerSection = 'mission';
+  let offerListScroll = 0;
   let cv = load('cv-candidat', { role: '', skills: '', result: '' });
   let chatHistory = load('historique-assistant', []);
   let interviewAnswer = load('entretien-reponse', '');
@@ -377,7 +379,7 @@ export function mount(root) {
       </details>`;
     return `<section class="jobs-workbench offer-workspace${mobileDetail ? ' mobile-offer-open' : ''}">
       <header class="opportunity-heading offer-intro">
-        <div><p class="offer-land">${icon('pin')} Côte d’Ivoire</p><h1 id="page-title" tabindex="-1">Offres d’emploi</h1></div>
+        <div><h1 id="page-title" tabindex="-1">Offres d’emploi</h1><p class="offer-land">${icon('pin')} Côte d’Ivoire</p></div>
         <a class="btn outline" href="#accueil">${icon('sparkle')} Assistant IA</a>
       </header>
       <div class="opportunities"><div class="offer-toolbar">
@@ -417,21 +419,21 @@ export function mount(root) {
     return `<aside class="opportunity-preview${mobileDetail ? ' preview-enter' : ''}" aria-label="Aperçu de l’offre">
       <div class="offer-masthead"><div class="opportunity-company"><span class="tile ${job.color}">${job.letter}</span><div><div class="eyebrow">${job.company}</div><p>Publié ${job.age}</p></div></div>
       <h2 tabindex="-1">${job.title}</h2><p class="job-location">${icon('pin')} ${job.city} · ${job.mode}</p>
-      <div class="offer-facts"><span><small>Contrat</small>${job.contract}</span><span><small>Salaire indicatif</small>${money(job)}</span><span><small>Secteur</small>${job.field}</span></div></div>
+      <div class="offer-facts"><span><small>Contrat</small>${job.contract}</span><span><small>Salaire indicatif</small>${money(job)}</span><span><small>Expérience</small>${job.experience}</span></div></div>
+      <div class="offer-decision"><div class="preview-actions"><a class="btn primary" href="#candidature/${job.id}">Préparer ma candidature</a><button class="btn outline" data-apply="${job.id}">${applications.has(job.id) ? 'Retirer du suivi' : 'Ajouter au suivi candidat'}</button></div>
+      <nav class="offer-jump" aria-label="Dans cette offre">${[['mission','Le poste'],['preview-fit','Compatibilité'],['career-chat','Interroger l’IA']].map(([key,label]) => `<button type="button" data-preview-jump="${key}" aria-controls="offer-section-${key}" aria-pressed="${offerSection === key}">${label}</button>`).join('')}</nav></div>
       <div class="preview-content">
-      <div class="preview-actions"><a class="btn primary" href="#candidature/${job.id}">Préparer ma candidature</a><button class="btn outline" data-apply="${job.id}">${applications.has(job.id) ? 'Retirer du suivi' : 'Ajouter au suivi candidat'}</button><a class="text-link" href="${jobLink(job)}">Voir l’offre complète ${icon('arrow')}</a></div>
-      <nav class="offer-jump" aria-label="Dans cette offre"><button type="button" class="text-link" data-preview-jump="mission">Le poste</button><button type="button" class="text-link" data-preview-jump="preview-fit">Compatibilité</button><button type="button" class="text-link" data-preview-jump="career-chat">Interroger l’IA</button></nav>
-      <div class="preview-overview"><h3>Le poste en bref</h3><p class="opportunity-mission">${job.mission}</p></div>
-      ${matchExplanation(job)}<div class="preview-fit"><div class="preview-fit-title">${icon('sparkle')} <h3>Lecture de l’assistant</h3></div>
+      <section id="offer-section-mission" class="offer-section preview-overview"${offerSection === 'mission' ? '' : ' hidden'}><h3>Le poste en bref</h3><p class="opportunity-mission">${job.mission}</p><h3>Compétences recherchées</h3><div class="tags">${job.skills.map(skill => `<span>${esc(skill)}</span>`).join('')}</div><a class="text-link" href="${jobLink(job)}">Voir l’offre complète ${icon('arrow')}</a></section>
+      <section id="offer-section-preview-fit" class="offer-section"${offerSection === 'preview-fit' ? '' : ' hidden'}>${matchExplanation(job)}<div class="preview-fit"><div class="preview-fit-title">${icon('sparkle')} <h3>Compatibilité avec vos préférences</h3></div>
        ${activeCriteria ? `<p><strong>${comparison.score} / ${activeCriteria} critères renseignés correspondent</strong></p>
        ${comparison.reasons.length ? `<ul>${comparison.reasons.map(reason => `<li>${esc(reason)}</li>`).join('')}</ul>` : ''}
        ${comparison.differences.length ? `<p>Écarts repérés · ${comparison.differences.map(esc).join(' · ')}</p>` : ''}` :
        `<p>Renseignez vos préférences pour voir les critères qui correspondent à cette offre.</p>`}
-       <a class="text-link" href="#accueil?mode=search">${activeCriteria ? 'Revoir mon profil' : 'Définir mon profil'} ${icon('arrow')}</a></div>
-      ${localAssistant(job)}
+       <a class="text-link" href="#profil">${activeCriteria ? 'Revoir mon profil' : 'Définir mon profil'} ${icon('arrow')}</a></div></section>
+      <section id="offer-section-career-chat" class="offer-section"${offerSection === 'career-chat' ? '' : ' hidden'}>${localAssistant(job)}
       <section class="offer-assistant" aria-label="Aide guidée de l’offre">
       <button class="offer-assistant-toggle" type="button" data-offer-chat="${job.id}" aria-expanded="${offerChatId === job.id}" aria-controls="offer-conversation"><span class="tile mint">${icon('file')}</span><span><strong>Aide guidée sur cette offre</strong><small>Réponses par règles à partir du catalogue</small></span><span aria-hidden="true">${offerChatId === job.id ? '−' : '+'}</span></button>
-      <div id="offer-conversation"${offerChatId === job.id ? '' : ' hidden'}>${offerChatId === job.id ? offerConversation(job) : ''}</div></section>
+      <div id="offer-conversation"${offerChatId === job.id ? '' : ' hidden'}>${offerChatId === job.id ? offerConversation(job) : ''}</div></section></section>
       </div></aside>`;
   }
 
@@ -504,7 +506,7 @@ export function mount(root) {
         <div class="hero-actions"><a class="btn" href="#offres">Explorer les offres ${icon('arrow')}</a><a class="btn" href="#accueil">${icon('sparkle')} Ouvrir l’assistant</a></div></div>
         <div class="radar-visual" aria-hidden="true"><div class="radar-screen"><span class="radar-sweep"></span><i></i><i></i><i></i><b></b></div></div>
       </section>`}
-      <div class="metrics dashboard-metrics enter"><a class="panel metric" href="#favoris"><span class="tile mint">${icon('heart')}</span><strong>${favorites.size}</strong><span>Offres favorites</span></a><a class="panel metric" href="#candidatures"><span class="tile blue">${icon('brief')}</span><strong>${applications.size}</strong><span>Offres suivies</span></a><a class="panel metric" href="#alertes"><span class="tile violet">${icon('bell')}</span><strong>${alerts.length}</strong><span>Alertes emploi</span></a></div>
+      <div class="metrics dashboard-metrics enter"><a class="panel metric" href="#favoris"><span class="tile mint">${icon('heart')}</span><strong>${favorites.size}</strong><span>Offres favorites</span></a><a class="panel metric" href="#offres?view=tracked"><span class="tile blue">${icon('brief')}</span><strong>${applications.size}</strong><span>Offres suivies</span></a><a class="panel metric" href="#alertes"><span class="tile violet">${icon('bell')}</span><strong>${alerts.length}</strong><span>Alertes emploi</span></a></div>
       ${trackingOnly ? '' : `<div class="dashboard-content enter"><section class="panel dashboard-feed">
         <div class="dashboard-heading"><h2>${recommended.length ? 'Offres recommandées' : 'Offres à découvrir'}</h2><a class="text-link" href="#offres">Toutes les offres ${icon('arrow')}</a></div>
         ${!isProfileComplete() ? '<a class="text-link feed-profile-link" href="#profil">Compléter le profil pour personnaliser les offres</a>' : ''}
@@ -625,6 +627,8 @@ export function mount(root) {
     const [nextRoute, query] = (location.hash.slice(1) || 'offres').split('?');
     const params = new URLSearchParams(query);
     const changePage = !route || route !== nextRoute;
+    if (route === 'offres' && !navigate) offerListScroll = root.querySelector('.offer-feed')?.scrollTop || 0;
+    if (navigate && params.get('fiche') !== '1') offerListScroll = 0;
     if (nextRoute === 'accueil' && params.get('mode') === 'search' && (navigate || !route)) assistantMode = 'search';
     if (nextRoute === 'assistant' && query && assistantDraftQuery !== query) {
       draft = { type: params.get('type') === 'CV' ? 'CV' : 'Lettre', role: params.get('poste') || '', skills: '', result: '' };
@@ -644,11 +648,15 @@ export function mount(root) {
     root.innerHTML = `<a class="skip" href="#contenu">Aller au contenu</a>
       <div class="app-shell${collapsed ? ' collapsed' : ''}"${route === 'admin' ? ' data-admin' : ''}>
         <aside class="app-sidebar"><div class="sidebar-brand">${logo}<button class="icon-btn" type="button" data-collapse aria-expanded="${!collapsed}" aria-label="${collapsed ? 'Déployer' : 'Réduire'} la navigation">${icon('menu')}</button></div>
-        <nav aria-label="Navigation principale">${links(workspaceNav)}</nav></aside>
+        <nav aria-label="Navigation principale"><div class="nav-group"><p>Recherche</p>${links(workspaceNav.slice(0,3))}</div><div class="nav-group"><p>Candidature</p>${links(workspaceNav.slice(3,8))}</div><div class="nav-group"><p>Compte</p>${links(workspaceNav.slice(8))}</div></nav></aside>
         <div class="app-body"><header class="app-topbar">${logo}<span class="workspace-location">Espace candidat <span aria-hidden="true">/</span> ${workspaceNav.find(([key]) => key === active)?.[1] ?? 'JobRadar'}</span><div class="topbar-actions"><span class="demo-status">Données fictives</span><a class="icon-btn" href="#profil" aria-label="Mon profil">${icon('settings')}</a></div></header>
         <main id="contenu" tabindex="-1"${changePage ? ' class="page-enter"' : ''}>${page}</main></div>
       </div>${route === 'admin' ? '' : `<nav class="app-mobile-nav" aria-label="Navigation mobile">${links(mobileNav)}</nav>`}
       <div class="toast${flash ? ' visible' : ''}" role="status"></div>`;
+    if (offerListScroll && route === 'offres') {
+      const feed = root.querySelector('.offer-feed');
+      if (feed) feed.scrollTop = offerListScroll;
+    }
     if (flash) root.querySelector('.toast').textContent = flash;
     if (navigate) {
       const returningToList = route === 'offres' && previousScroll?.hash === location.hash;
@@ -747,12 +755,11 @@ export function mount(root) {
     if (!button) return;
     if (button.dataset.previewJump) {
       const panel = button.closest('.opportunity-preview');
-      const selector = button.dataset.previewJump === 'mission' ? '.preview-overview' : '.' + button.dataset.previewJump;
-      const section = panel.querySelector(selector);
-      const focus = section.querySelector('h2,h3');
-      focus?.setAttribute('tabindex', '-1');
-      focus?.focus({ preventScroll: true });
-      section.scrollIntoView({ block: 'nearest' });
+      offerSection = button.dataset.previewJump;
+      panel.querySelectorAll('[data-preview-jump]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+      panel.querySelectorAll('.offer-section').forEach(section => {
+        section.hidden = section.id !== 'offer-section-' + offerSection;
+      });
       return;
     }
     if (button.hasAttribute('data-collapse')) {
@@ -786,6 +793,7 @@ export function mount(root) {
     if (button.dataset.pick) {
       const params = new URLSearchParams(location.hash.split('?')[1]);
       if (offerChatId !== null) offerChatId = Number(button.dataset.pick);
+      offerSection = 'mission';
       params.set('pick', button.dataset.pick);
       if (typeof window.matchMedia === 'function' && window.matchMedia(narrowOffers).matches) {
         previousScroll = { hash: '#offres?' + params.toString(), y: window.scrollY };

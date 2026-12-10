@@ -814,3 +814,67 @@ th { background: var(--bg); }
   .candidate-page :is(.pipeline-card,.job-card) { transition: border-color 160ms ease, box-shadow 160ms ease; }
   .candidate-page :is(.pipeline-card,.job-card):hover { border-color: #78b8ab; box-shadow: 0 5px 16px #081d3512; }
 }
+/* V3 candidate workbench */
+.app-shell { background: #f4f7fa; }
+.app-sidebar .nav-group { display: grid; gap: 3px; }
+.app-sidebar .nav-group > p { margin: 13px 9px 4px; color: #a7bacd; font-size: .68rem; font-weight: 700; }
+.app-sidebar .nav-group:first-child > p { margin-top: 0; }
+.collapsed .nav-group > p { display: none; }
+.collapsed .nav-group + .nav-group { border-top: 1px solid #365069; padding-top: 8px; margin-top: 6px; }
+.app-shell .offer-workspace .offer-intro {
+  background: transparent; color: #102a43; padding: 0 0 10px; border-radius: 0; min-height: 0;
+  border-bottom: 1px solid #dbe6ee; align-items: center; flex-wrap: nowrap;
+}
+.app-shell .offer-workspace .offer-intro h1 { color: #102a43; margin: 0; font-size: clamp(1.45rem,2.6vw,2.15rem); }
+.offer-workspace .offer-land { color: #52657a; margin-top: 3px; }
+.offer-workspace .offer-intro > .btn { background: #e4f8f0; border-color: #c4e6d9; white-space: nowrap; }
+.app-shell .offer-workspace .opportunity-nav { background: #e9f0f5; border-color: transparent; border-radius: 9px; }
+.app-shell .offer-workspace .opportunity-nav a { border-radius: 8px 8px 0 0; }
+.app-shell .offer-workspace .opportunity-nav a[aria-current] { background: #d8f5e9; color: #075743; }
+.offer-workspace .opportunity-controls { border: 1px solid #dce6ef; padding: 8px; }
+.offer-workspace .opportunity-preview .offer-masthead { background: #fff; padding: clamp(14px,2vw,23px); border-bottom: 0; }
+.offer-workspace .offer-facts > span { background: #f5f9fc; }
+.offer-workspace .offer-masthead h2 { font-size: clamp(1.32rem,2.25vw,2rem); }
+.offer-workspace .offer-decision { background: white; padding: 0 clamp(14px,2vw,23px); }
+.offer-workspace .offer-decision .preview-actions { padding-bottom: 12px; }
+.offer-workspace .offer-jump { border: 0; border-bottom: 1px solid #dce6ee; background: white; padding: 0; border-radius: 0; gap: 15px; }
+.offer-workspace .offer-jump button { padding: 8px 2px; color: #4d6073; border-bottom: 2px solid transparent; font-weight: 700; }
+.offer-workspace .offer-jump button[aria-pressed=true] { color: #08664f; border-color: #16896d; }
+.offer-section[hidden] { display: none; }
+.offer-section:not([hidden]) { display: grid; align-content: start; gap: 12px; }
+.offer-section .offer-assistant { margin-top: 0; }
+.offer-section .preview-fit { margin: 0; }
+.offer-workspace .row-job .text-link { color: #126653; }
+.offer-workspace .candidate-context { scrollbar-width: thin; }
+.candidate-page > .page-intro {
+  min-height: 0; padding: 0 0 15px; border: 0; border-radius: 0;
+  background: transparent; border-bottom: 1px solid #dbe6ee;
+}
+.candidate-page .cv-sheet { background: white; min-height: 245px; box-shadow: 0 8px 20px #12243e0c; }
+.candidate-page .cv-preview { background: #edf4fa; }
+.candidate-page .career-chat-heading { align-items: flex-start; }
+.candidate-page .assistant-chat-column .career-chat { background: #fff; border-top: 3px solid #148568; }
+.candidate-page .guided-panel { background: #eaf2f8; padding: clamp(10px,1.7vw,18px); border-radius: 14px; }
+.candidate-page .dashboard-hero { min-height: 230px; }
+.candidate-page .pipeline-column { background: #eaf1f7; min-height: 100px; }
+.candidate-page .pipeline-heading .text-link { margin-left: auto; }
+.candidate-page .profile-links a { padding-block: 5px; }
+.candidate-page .plan-plus { background: #e7f6ef; border-color: #a3cdbd; }
+.candidate-page .plan-grid .plan h2 { font-size: 1.25rem; }
+@media (min-width: 1100px) {
+  .app-shell .offer-workspace { grid-template-columns: minmax(355px,.87fr) minmax(0,1.13fr); gap: 12px; }
+  .app-shell .offer-workspace .opportunities { align-self: stretch; min-height: 0; grid-template-rows: auto minmax(0,1fr); }
+  .app-shell .offer-workspace .opportunity-grid { min-height: 0; }
+  .offer-workspace .offer-toolbar { position: static; }
+  .offer-workspace .offer-feed { overflow-y: auto; max-height: max(300px,calc(100dvh - 270px)); padding: 0 4px 4px 0; scrollbar-width: thin; }
+  .offer-workspace .offer-feed .results-head { position: sticky; top: 0; z-index: 2; background: #f4f7fa; }
+  .offer-workspace .candidate-context { top: 12px; max-height: max(420px,calc(100dvh - 158px)); }
+}
+@media (max-width: 759px) {
+  .app-shell .offer-workspace .offer-intro { padding: 0 0 8px; }
+  .offer-workspace .offer-intro > .btn { padding-inline: 8px; min-height: 34px; font-size: .75rem; }
+  .offer-workspace .offer-actions .btn { min-width: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .offer-section:not([hidden]) { animation: panel-arrival 175ms ease-out both; }
+}
