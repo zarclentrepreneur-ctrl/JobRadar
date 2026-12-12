@@ -1,3 +1,4 @@
+/** @type {Array<[string, string, string, string, string, string, number, number, string, string, string]>} */
 const profiles = [
   ['Product Designer', 'Studio Nébula', 'Abidjan', 'CDI', 'Hybride', 'Design', 48, 58, 'N', 'violet', 'il y a 2 h'],
   ['Développeur Front-end React', 'Atlas Tech', 'Bouaké', 'CDI', 'Télétravail', 'Tech', 50, 65, 'A', 'blue', 'il y a 5 h'],
