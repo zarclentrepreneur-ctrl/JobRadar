@@ -65,3 +65,10 @@ Ce plan reprend la numérotation du dossier technique et remplace le tableau pro
 | 8 | Quotas et paiement en mode test sous réserve de validation des tarifs, du prestataire et des frais. |
 | 9 | Accès hors ligne et notifications avec consentement. |
 | 10 | Administration, sécurité, observabilité et recette. Toute mise en production exige une autorisation explicite. |
+
+### Coordination sur GitHub
+
+- Accès en écriture confirmé par la création et la mise à jour de `codex/lot-0-coordination` dans le dépôt de l’organisation.
+- [PR brouillon #1](https://github.com/JobRadar-CI/JobRadar/pull/1) ouverte pour la revue croisée. Le commit distant `757e339` reprend à l’identique l’arbre local de `ef7d045` avec `main` pour parent.
+- Le lot 0 reste en cours. Génération du verrou pnpm hors ligne non vérifiée, outillage CI à terminer, aperçu automatique de PR à établir, fichiers individuels des maquettes et dernier commit de Claude Code à recevoir. Le lot 1 reste en attente de ces prérequis.
+- Reprise Claude Code : vérifier les changements de la PR et signaler tout chevauchement dans ce journal avant de démarrer un autre lot. Aucune fusion, promotion ou modification des connexions de production.
