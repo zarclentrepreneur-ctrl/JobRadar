@@ -79,3 +79,9 @@ Ce plan reprend la numérotation du dossier technique et remplace le tableau pro
 - ESLint, Prettier, Vitest et Playwright sont configurés. Lint, vérification TypeScript, régression de la démo, compilation et deux scénarios navigateur locaux à 390 et 1440 px sont passés.
 - Le workflow de PR emploie un runner standard du dépôt public, en lecture et sans secrets. Le lien automatique GitHub–Vercel reste distinct de la prévisualisation manuelle, sans changement de configuration du projet en production.
 - Aucune autre branche Claude Code trouvée au contrôle des références distantes. La référence du collaborateur et les fichiers individuels des maquettes restent à recevoir. Revoir le conflit potentiel sur le layout entre la V3 existante et la migration TypeScript avant toute fusion.
+
+### Socle frontend · branche feat/1-frontend-foundation
+
+- La route `/atelier` présente un premier espace candidat React avec navigation, carte d’offre, badge réutilisable, recherche, filtre par contrat, sélection d’une fiche et favoris de session. La démo historique reste utilisée pour le CV et les candidatures.
+- Vue à deux panneaux sur ordinateur, fiche dédiée et retour à la liste sur smartphone. Identité visuelle JobRadar et prise en charge de la préférence de réduction des animations.
+- La branche est basée sur le lot 0. Revue indépendante des autres travaux ; tout chevauchement avec Claude Code doit être signalé avant fusion. Ce prototype n’inclut pas encore la PWA ni l’ensemble des écrans du lot 1.
