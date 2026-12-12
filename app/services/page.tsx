@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import "./services.css";
 
 const services = [
@@ -51,12 +52,12 @@ export default function ServicesPage() {
       <a className="svc-skip" href="#services-contenu">Aller au contenu</a>
       <header className="svc-header">
         <div className="svc-container svc-header-inner">
-          <a className="svc-logo" href="/" aria-label="JobRadar, retour à l'accueil">
+          <Link className="svc-logo" href="/" aria-label="JobRadar, retour à l'accueil">
             <span className="svc-logo-icon" aria-hidden="true"><i /><i /><b /></span>
             <span>Job<strong>Radar</strong></span>
-          </a>
+          </Link>
           <nav aria-label="Navigation principale">
-            <a href="/">Accueil</a>
+            <Link href="/">Accueil</Link>
             <a className="svc-nav-current" href="/services" aria-current="page">Services</a>
             <a href="/atelier">Offres</a>
           </nav>
@@ -66,11 +67,11 @@ export default function ServicesPage() {
 
       <main id="services-contenu">
         <section className="svc-hero svc-container" aria-labelledby="svc-title">
-          <div className="svc-kicker"><span className="svc-kicker-dot" /> L'ACCOMPAGNEMENT JOBRADAR</div>
+          <div className="svc-kicker"><span className="svc-kicker-dot" /> L&apos;ACCOMPAGNEMENT JOBRADAR</div>
           <div className="svc-hero-grid">
             <div>
-              <h1 id="svc-title">Ta carrière mérite <em>plus qu'une recherche.</em></h1>
-              <p>Du premier CV à la prochaine opportunité, avance avec des outils simples, pensés pour les candidats en Côte d'Ivoire.</p>
+              <h1 id="svc-title">Ta carrière mérite <em>plus qu&apos;une recherche.</em></h1>
+              <p>Du premier CV à la prochaine opportunité, avance avec des outils simples, pensés pour les candidats en Côte d&apos;Ivoire.</p>
               <a className="svc-main-button" href="#explorer-services">Découvrir les services <span aria-hidden="true">↘</span></a>
             </div>
             <div className="svc-hero-art" aria-label="Illustration abstraite représentant une carrière en progression" role="img">
@@ -90,7 +91,7 @@ export default function ServicesPage() {
         <section className="svc-showcase" id="explorer-services" aria-labelledby="svc-section-title">
           <div className="svc-container">
             <div className="svc-section-heading">
-              <div><span className="svc-section-eyebrow">CE QU'ON T'APPORTE</span><h2 id="svc-section-title">Trois façons <em>d'avancer.</em></h2></div>
+              <div><span className="svc-section-eyebrow">CE QU&apos;ON T&apos;APPORTE</span><h2 id="svc-section-title">Trois façons <em>d&apos;avancer.</em></h2></div>
               <p>Un espace plus fluide pour mettre ton profil en valeur, repérer des opportunités et préparer tes prochaines étapes.</p>
             </div>
             <div className="svc-board">
@@ -139,12 +140,12 @@ export default function ServicesPage() {
         </section>
 
         <section className="svc-finale svc-container" aria-labelledby="svc-finale-title">
-          <div><span className="svc-section-eyebrow">LE PROCHAIN PAS</span><h2 id="svc-finale-title">Une opportunité peut <em>tout changer.</em></h2><p>Commence par explorer les offres. Ton prochain chapitre s'écrit une étape après l'autre.</p></div>
-          <a className="svc-finale-cta" href="/atelier">Voir les offres d'emploi <span aria-hidden="true">↗</span></a>
+          <div><span className="svc-section-eyebrow">LE PROCHAIN PAS</span><h2 id="svc-finale-title">Une opportunité peut <em>tout changer.</em></h2><p>Commence par explorer les offres. Ton prochain chapitre s&apos;écrit une étape après l&apos;autre.</p></div>
+          <a className="svc-finale-cta" href="/atelier">Voir les offres d&apos;emploi <span aria-hidden="true">↗</span></a>
           <div className="svc-finale-deco" aria-hidden="true">◎</div>
         </section>
       </main>
-      <footer className="svc-footer"><div className="svc-container"><a className="svc-logo" href="/">Job<strong>Radar</strong></a><span>Détectez votre avenir.</span><span>© 2026 JobRadar</span></div></footer>
+      <footer className="svc-footer"><div className="svc-container"><Link className="svc-logo" href="/">Job<strong>Radar</strong></Link><span>Détectez votre avenir.</span><span>© 2026 JobRadar</span></div></footer>
     </div>
   );
 }
