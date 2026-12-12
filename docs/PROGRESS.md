@@ -72,3 +72,10 @@ Ce plan reprend la numérotation du dossier technique et remplace le tableau pro
 - [PR brouillon #1](https://github.com/JobRadar-CI/JobRadar/pull/1) ouverte pour la revue croisée. Le commit distant `757e339` reprend à l’identique l’arbre local de `ef7d045` avec `main` pour parent.
 - Le lot 0 reste en cours. Génération du verrou pnpm hors ligne non vérifiée, outillage CI à terminer, aperçu automatique de PR à établir, fichiers individuels des maquettes et dernier commit de Claude Code à recevoir. Le lot 1 reste en attente de ces prérequis.
 - Reprise Claude Code : vérifier les changements de la PR et signaler tout chevauchement dans ce journal avant de démarrer un autre lot. Aucune fusion, promotion ou modification des connexions de production.
+
+### Fondations vérifiées pour la revue
+
+- pnpm 9.15.9 déclaré et verrou généré. Les points d’entrée Next.js sont en TypeScript strict. Le JavaScript du prototype reste isolé pour préserver la démo.
+- ESLint, Prettier, Vitest et Playwright sont configurés. Lint, vérification TypeScript, régression de la démo, compilation et deux scénarios navigateur locaux à 390 et 1440 px sont passés.
+- Le workflow de PR emploie un runner standard du dépôt public, en lecture et sans secrets. Le lien automatique GitHub–Vercel reste distinct de la prévisualisation manuelle, sans changement de configuration du projet en production.
+- Aucune autre branche Claude Code trouvée au contrôle des références distantes. La référence du collaborateur et les fichiers individuels des maquettes restent à recevoir. Revoir le conflit potentiel sur le layout entre la V3 existante et la migration TypeScript avant toute fusion.
