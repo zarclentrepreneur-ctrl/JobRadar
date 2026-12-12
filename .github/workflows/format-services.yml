@@ -1,0 +1,38 @@
+name: Format Services (temporary)
+on:
+  push:
+    branches:
+      - design/services-premium-20261212
+    paths:
+      - app/services/**
+      - .github/workflows/format-services.yml
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          ref: design/services-premium-20261212
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prettier --write app/services/page.tsx app/services/services.css
+      - name: Commit formatted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/services/page.tsx app/services/services.css
+          if ! git diff --cached --quiet; then
+            git commit -m "Format Services page using Prettier"
+            git push origin HEAD:design/services-premium-20261212
+          fi
